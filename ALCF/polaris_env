@@ -1,0 +1,10 @@
+ENDPOINT_ID=482a78ef-df3b-41ea-8100-bd04ef868346
+FUNCTION_ID=b08af6fb-db24-417a-84f0-9832980fe35d
+SINGULARITY_IMAGE=/home/jchiang/rubin_globus_compute/rubin-env_w_2025_17.sing
+FLOW_ID=3b588f87-97b5-4248-b87e-cd9c7d04b5c3
+SOURCE_ID=cfadd5c1-43ef-11f0-b338-0affd01a5913
+SOURCE_PATH=/home/jchiang/work/DESC/globus_compute/flow_test/source_path/
+DESTINATION_ID=9032dd3a-e841-4687-a163-2720da731b5b
+DESTINATION_PATH=/jchiang/rubin_globus_compute/work_dir/
+LOCAL_HOST_BASE_PATH=/home/jchiang/work/DESC/globus_compute/flow_test/ALCF
+REMOTE_HOST_BASE_PATH=/home/jchiang/rubin_globus_compute

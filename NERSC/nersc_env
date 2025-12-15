@@ -1,0 +1,10 @@
+ENDPOINT_ID=54183796-65d2-4d85-bffd-044a6c237345
+FUNCTION_ID=c390f842-a7ff-44da-b93e-7d5cefa22398
+SHIFTER_IMAGE=ghcr.io/lsst/scipipe:al9-w_2025_50
+FLOW_ID=3b588f87-97b5-4248-b87e-cd9c7d04b5c3
+SOURCE_ID=cfadd5c1-43ef-11f0-b338-0affd01a5913   # This is the local host, i.e., this entry applies to the TransferInputs stage
+SOURCE_PATH=/home/jchiang/work/DESC/globus_compute/flow_test/source_path/
+DESTINATION_ID=6bdc7956-fc0f-4ad2-989c-7aa5ee643a79  # This is the remote/comput host, e.g., NERSC, ALCF, ...
+DESTINATION_PATH=/pscratch/sd/j/jchiang8/globus_compute_tests/flow_tests/dest_collection/
+LOCAL_HOST_BASE_PATH=/home/jchiang/work/DESC/globus_compute/flow_test/NERSC
+REMOTE_HOST_BASE_PATH=/pscratch/sd/j/jchiang8/globus_compute_tests/flow_tests
