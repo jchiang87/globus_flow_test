@@ -39,7 +39,7 @@ def test(weekly=None, local_host_base_path=None, remote_host_base_path=None):
     # Return command line output
     if not output_folder_name.endswith("/"):
         output_folder_name += "/"
-    return (os.path.join(remote_host_base_path[len("/home"):], output_folder_name),
+    return (os.path.join(remote_host_base_path, output_folder_name),
             os.path.join(local_host_base_path, output_folder_name))
 
 
