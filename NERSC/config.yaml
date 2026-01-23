@@ -1,0 +1,30 @@
+amqp_port: 443
+display_name: RubinContainerEndpoint
+engine:
+  max_workers_per_node: 1
+  strategy: simple
+  address:
+    type: address_by_interface
+    ifname: hsn0
+  provider:
+    type: SlurmProvider
+    partition: debug
+    launcher:
+      type: SimpleLauncher
+    account: "m1727"
+    scheduler_options: |
+      #SBATCH --constraint=cpu\
+      #SBATCH --ntasks-per-node=2\
+      #SBATCH --image=ghcr.io/lsst/scipipe:al9-w_2025_50
+    worker_init: |
+      module load conda
+      conda activate /global/homes/j/jchiang8/globus_compute/gc-env
+      export OMP_PLACES=threads
+      export OMP_NUM_THREADS=1
+    walltime: 00:10:00
+    cmd_timeout: 120
+    nodes_per_block: 1
+    init_blocks: 0
+    max_blocks: 1
+    min_blocks: 0
+  type: GlobusComputeEngine
