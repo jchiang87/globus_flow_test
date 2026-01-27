@@ -1,0 +1,49 @@
+display_name: Rubin@S3DF
+engine:
+    type: GlobusComputeEngine
+    max_workers_per_node: 1
+    worker_debug: True
+
+    provider:
+        type: SlurmProvider
+        partition: torino
+
+        # We request all hyperthreads on a node.
+        # CPU nodes have 128 threads
+        launcher:
+            type: SrunLauncher
+#            overrides: -c 128
+
+        # string to prepend to #SBATCH blocks in the submit
+        # script to the scheduler
+        scheduler_options: |
+          #SBATCH --ntasks=1
+          #SBATCH --cpus-per-task=1
+
+        # Your USDF account, eg: "lsstsvc1"
+        account: jchiang
+
+        # Command to be run before starting a worker
+        # e.g., "module load Anaconda; source activate parsl_env"
+        worker_init: |
+          echo $HOSTNAME
+          source /sdf/home/j/jchiang/rubin-user/DESC/rubin_globus_compute/work/miniconda3/etc/profile.d/conda.sh
+          conda activate gc-env_3.12
+          which python
+          python --version
+          python -c "import globus_compute_sdk; print(globus_compute_sdk)"
+
+        # increase the command timeouts
+        cmd_timeout: 120
+
+        # Scale between 0-1 blocks with 2 nodes per block
+        nodes_per_block: 1
+        init_blocks: 0
+        min_blocks: 0
+        max_blocks: 1
+
+        # Hold blocks for 10 minutes
+        walltime: 00:10:00
+
+        # Use shared nodes
+        exclusive: false

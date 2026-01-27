@@ -1,0 +1,10 @@
+ENDPOINT_ID=ac73ee3a-3f2e-425c-b618-f0079c953e4f
+FUNCTION_ID=5b619074-42db-42aa-85b7-9886ad6a9e71
+WEEKLY=w_2026_03
+FLOW_ID=bb701f01-b04a-4f9a-92f9-f531a18a4dd3
+SOURCE_ID=cfadd5c1-43ef-11f0-b338-0affd01a5913
+SOURCE_PATH=/home/jchiang/work/DESC/globus_compute/flow_test/source_path/
+DESTINATION_ID=31f8393f-79ef-4da4-a395-7127edd9b3a4
+DESTINATION_PATH=/sdf/home/j/jchiang/rubin-user/DESC/globus_flow_test/
+LOCAL_HOST_BASE_PATH=/home/jchiang/work/DESC/globus_compute/flow_test/USDF
+REMOTE_HOST_BASE_PATH=/sdf/home/j/jchiang/rubin-user/DESC/globus_flow_test
