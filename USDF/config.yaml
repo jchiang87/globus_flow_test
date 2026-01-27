@@ -4,13 +4,9 @@ engine:
     max_workers_per_node: 1
     worker_debug: True
 
-#    address:
-#        type: address_by_interface
-#        ifname: hsn0
-
     provider:
         type: SlurmProvider
-        partition: milano
+        partition: torino
 
         # We request all hyperthreads on a node.
         # CPU nodes have 128 threads
@@ -21,7 +17,6 @@ engine:
         # string to prepend to #SBATCH blocks in the submit
         # script to the scheduler
         scheduler_options: |
-          #SBATCH --time=00:10:00
           #SBATCH --ntasks=1
           #SBATCH --cpus-per-task=1
 
@@ -33,7 +28,7 @@ engine:
         worker_init: |
           echo $HOSTNAME
           source /sdf/home/j/jchiang/rubin-user/DESC/rubin_globus_compute/work/miniconda3/etc/profile.d/conda.sh
-          conda activate gc-env
+          conda activate gc-env_3.12
           which python
           python --version
           python -c "import globus_compute_sdk; print(globus_compute_sdk)"
